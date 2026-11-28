@@ -8,14 +8,18 @@
 
 # 1) deps — install dependencies against a clean lockfile -------------------
 FROM node:22-alpine AS deps
-# libc compat for any native deps; harmless otherwise.
-RUN apk add --no-cache libc6-compat
+# libc compat for native deps; openssl is required by the Prisma engine.
+RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 COPY package.json package-lock.json ./
+# `npm ci` runs the `postinstall` hook (`prisma generate`), which needs the
+# schema, so it must be in the image before the install.
+COPY prisma ./prisma
 RUN npm ci
 
 # 2) builder — compile the app ----------------------------------------------
 FROM node:22-alpine AS builder
+RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -23,10 +27,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # NEXT_PUBLIC_* vars are inlined at build time, so they must be present here.
 ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
-RUN npm run build
+# The repo has no /public folder yet; the runner stage copies it, so make sure it exists.
+RUN mkdir -p public && npm run build
 
 # 3) runner — minimal runtime image -----------------------------------------
 FROM node:22-alpine AS runner
+# openssl is required by the Prisma query engine at runtime.
+RUN apk add --no-cache openssl
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -41,6 +48,9 @@ RUN addgroup --system --gid 1001 nodejs \
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Prisma client + query engine (generated for this Alpine image). Copied
+# explicitly in case standalone file tracing misses the engine binary.
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/.prisma ./node_modules/.prisma
 
 USER nextjs
 EXPOSE 3000
