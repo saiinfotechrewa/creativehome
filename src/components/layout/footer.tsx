@@ -13,6 +13,7 @@ import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { FOOTER_NAV, LEGAL_LINKS } from "@/data/navigation";
 import type { CompanyProfile } from "@/lib/company-content";
 import { cn } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/constants";
 
 /** Footer link with a sliding underline on hover. */
 const footerLink =
@@ -168,9 +169,21 @@ export function Footer({ company }: { company: CompanyProfile }) {
 
         {/* Bottom bar */}
         <div className="border-border mt-14 flex flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row">
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} {company.name}. All rights reserved.
-          </p>
+          <div className="text-muted-foreground space-y-1 text-center text-sm sm:text-left">
+            <p>
+              © {new Date().getFullYear()} {company.name}. All rights reserved.
+            </p>
+            <p>
+              CreativeDox and{" "}
+              <Link
+                href="/solutions/mechanic"
+                className="hover:text-foreground underline underline-offset-2"
+              >
+                Mechanic
+              </Link>{" "}
+              are brands of {SITE_CONFIG.name}.
+            </p>
+          </div>
           <ul className="flex items-center gap-6">
             {LEGAL_LINKS.map((item) => (
               <li key={item.label}>

@@ -230,6 +230,29 @@ export const SOLUTIONS: Solution[] = [
     hex: "#fbbf24",
     gradient: "from-amber-500 to-orange-600",
   },
+  {
+    id: "mechanic",
+    title: "Mechanic",
+    shortDescription:
+      "Book verified electricians, plumbers & AC technicians at home.",
+    longDescription:
+      "Mechanic is our home-services app that connects customers with verified electricians, plumbers, AC and appliance technicians — with published prices, online payment, and complaint support after the job. Mechanic is a product of Sai Computers and Refrigeration.",
+    icon: "wrench",
+    features: [
+      "Verified service professionals",
+      "Prices shown before booking",
+      "Online payment & digital invoice",
+      "Customer-approved estimates",
+      "Ratings & service history",
+      "Complaint & warranty support",
+      "Partner app for technicians",
+      "Live in Rewa, Madhya Pradesh",
+    ],
+    href: "/solutions/mechanic",
+    color: "text-red-400",
+    hex: "#f87171",
+    gradient: "from-red-500 to-orange-600",
+  },
 ];
 
 /** Look up a solution by its slug. */
