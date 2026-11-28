@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import type { IconName, ServiceCard, ServiceDetail } from "@/lib/types";
+import type { IconName } from "@/lib/icons";
+import type { ServiceCard, ServiceDetail } from "@/lib/types";
 import {
   SERVICE_CARDS,
   getServiceDetail as getStaticServiceDetail,
