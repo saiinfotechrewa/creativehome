@@ -88,7 +88,7 @@ export function ProductHero({ detail, product }: ProductHeroProps) {
                 >
                   {detail.brand.name}
                 </a>{" "}
-                by {SITE_CONFIG.name}
+                by CreativeDox, a brand of {SITE_CONFIG.name}
               </motion.p>
             ) : null}
 
