@@ -12,6 +12,7 @@ import {
   slideInRight,
   staggerContainer,
 } from "@/lib/animations";
+import { SITE_CONFIG } from "@/lib/constants";
 import type { Product, ProductDetail } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -75,6 +76,21 @@ export function ProductHero({ detail, product }: ProductHeroProps) {
             >
               {detail.heroDescription}
             </motion.p>
+
+            {detail.brand ? (
+              <motion.p
+                variants={fadeInUp}
+                className="text-muted-foreground text-sm"
+              >
+                <a
+                  href={detail.brand.url}
+                  className="text-foreground font-semibold underline underline-offset-2"
+                >
+                  {detail.brand.name}
+                </a>{" "}
+                by {SITE_CONFIG.name}
+              </motion.p>
+            ) : null}
 
             <motion.div variants={fadeInUp} className="flex flex-wrap gap-3">
               <ButtonLink

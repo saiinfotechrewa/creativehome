@@ -234,6 +234,8 @@ export interface ProductDetail {
   /** Id of the matching entry in PRODUCTS (links demo/login URLs). */
   productId: string;
   name: string;
+  /** The brand the product is sold under, when it has its own site. */
+  brand?: { name: string; url: string };
   tagline: string;
   heroDescription: string;
   /** SEO title/description for generateMetadata. */
