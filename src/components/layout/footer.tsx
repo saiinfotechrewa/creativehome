@@ -174,7 +174,21 @@ export function Footer({ company }: { company: CompanyProfile }) {
               © {new Date().getFullYear()} {company.name}. All rights reserved.
             </p>
             <p>
-              CreativeDox and{" "}
+              CreativeDox,{" "}
+              <a
+                href="https://erp.creativedox.com"
+                className="hover:text-foreground underline underline-offset-2"
+              >
+                VANIJ
+              </a>
+              ,{" "}
+              <a
+                href="https://service.creativedox.com"
+                className="hover:text-foreground underline underline-offset-2"
+              >
+                Service Portal
+              </a>{" "}
+              and{" "}
               <Link
                 href="/solutions/mechanic"
                 className="hover:text-foreground underline underline-offset-2"

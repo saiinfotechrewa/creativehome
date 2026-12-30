@@ -621,6 +621,7 @@ export const PRODUCT_DETAILS: ProductDetail[] = [
     slug: "accounting-inventory",
     productId: "accounting",
     name: "CreativeDox Accounting",
+    brand: { name: "VANIJ", url: "https://erp.creativedox.com" },
     tagline: "GST billing & stock control your CA will love",
     heroDescription:
       "GST-compliant invoices, e-way bills, multi-godown inventory, and GSTR-ready reports — with Tally import/export so your CA's workflow never breaks.",
